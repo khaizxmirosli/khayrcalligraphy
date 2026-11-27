@@ -14,7 +14,7 @@
 header{background:#fff}.navbar{max-width:1080px;margin:auto;padding:14px 28px 0;display:flex;flex-direction:column;align-items:center}.logo{display:flex;flex-direction:column;align-items:center;line-height:.82;margin-bottom:23px}.logo-img{display:none}.logo span{display:block}.logo .black{font-family:Poppins,Arial,sans-serif;font-size:25px;font-weight:600;color:#454545;letter-spacing:1px}.logo .gold{font-family:'Bernadette',cursive;font-size:46px;font-weight:400;letter-spacing:0;color:#b89466;margin-top:6px}.nav-links{border-top:1px solid var(--line);border-bottom:1px solid var(--line);width:100%;min-height:55px;display:flex;justify-content:center;align-items:center;gap:38px;list-style:none}.nav-links>li>a{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;color:#535150;transition:.2s}.nav-links>li>a:hover{color:var(--gold)}.dropdown{position:relative}.dropdown-content{display:none;position:absolute;top:27px;left:-18px;z-index:8;min-width:178px;padding:8px 0;background:#fff;border:1px solid var(--line);box-shadow:0 9px 25px #00000012;list-style:none}.dropdown-content.show{display:block}.dropdown-content a{display:block;padding:9px 17px;font-size:11px;color:#555}.dropdown-content a:hover{background:#faf7f3;color:var(--gold)}.right-menu{display:none}
 .nested-dropdown{position:relative}.nested-dropdown>a{display:flex!important;align-items:center;justify-content:space-between;gap:16px}.nested-dropdown-content{display:none;position:absolute;top:-9px;left:100%;min-width:145px;padding:8px 0;list-style:none;background:#fff;border:1px solid var(--line);box-shadow:0 9px 25px #00000012}.nested-dropdown-content.show{display:block}
 
-.hero{max-width:1010px;margin:35px auto 55px;padding:0 28px;min-height:310px;display:flex;align-items:center;gap:58px}.hero-text{flex:1}.hero-text h1{font-family:'DM Serif Display',serif;text-transform:uppercase;font-size:38px;letter-spacing:.5px;line-height:1.08;margin-bottom:15px}.hero-text p{max-width:430px;font-size:14px;color:#6a6867;line-height:1.85;margin-bottom:25px}.hero-btn{display:flex;gap:10px}.btn,.btn2{display:inline-block;padding:12px 20px;font-size:11px;letter-spacing:1px;font-weight:700;transition:.2s}.btn{background:var(--gold);color:#fff}.btn2{border:1px solid #b5b1ae;color:#575452}.btn:hover,.btn2:hover{transform:translateY(-2px);box-shadow:0 7px 16px #0000001a}.hero-image{flex:1;max-width:405px}.hero-image img{width:100%;height:290px;object-fit:cover}
+.hero{position:relative;isolation:isolate;max-width:1010px;margin:35px auto 55px;padding:0 28px;min-height:310px;display:flex;align-items:center;gap:58px}.hero::before,.hero::after{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 -12%;background:repeating-linear-gradient(168deg,transparent 0 38px,rgba(184,148,102,.13) 39px 40px,transparent 41px 76px);mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 85%,transparent 100%);animation:wind-drift 13s ease-in-out infinite alternate}.hero::after{inset:18px -16%;opacity:.48;transform:scaleY(-1);animation-duration:19s;animation-direction:alternate-reverse}.hero-text{position:relative;flex:1}.hero-text h1{font-family:'DM Serif Display',serif;text-transform:uppercase;font-size:38px;letter-spacing:.5px;line-height:1.08;margin-bottom:15px}.hero-text p{max-width:430px;font-size:14px;color:#6a6867;line-height:1.85;margin-bottom:25px}.hero-btn{display:flex;gap:10px}.btn,.btn2{display:inline-block;padding:12px 20px;font-size:11px;letter-spacing:1px;font-weight:700;transition:.2s}.btn{background:var(--gold);color:#fff}.btn2{border:1px solid #b5b1ae;color:#575452}.btn:hover,.btn2:hover{transform:translateY(-2px);box-shadow:0 7px 16px #0000001a}.hero-image{flex:1;max-width:405px}.hero-image img{width:100%;height:290px;object-fit:cover}
 
 .gallery{max-width:1010px;margin:auto;padding:43px 28px}.gallery h2{text-align:center;font-family:'DM Serif Display',serif;font-size:26px;text-transform:uppercase;letter-spacing:1.1px;margin-bottom:4px}.gallery-subtitle{text-align:center;margin:0 0 22px;color:var(--gold);font-size:15px;letter-spacing:3px;text-transform:uppercase}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff}.card img{width:100%;height:286px;object-fit:cover;transition:opacity .25s,transform .25s}.card img:hover{opacity:.88;transform:scale(1.01)}.card h3{margin-top:12px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}.card p{margin:4px 0 10px;color:#8d8a88;font-size:10px}.card button{border:1px solid #c8c4c0;background:white;color:#555;padding:8px 13px;text-transform:uppercase;font-family:inherit;font-size:9px;letter-spacing:1px;font-weight:700;cursor:pointer;transition:.2s}.card button:hover{background:var(--gold);border-color:var(--gold);color:white}
 
@@ -617,4 +617,47 @@ main{
 .loader::before,
 .loader::after {
     position: absolute;
+}
+/* Small interaction styles used by script.js */
+.card{transition:box-shadow .3s ease}
+header.scrolled{box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.menu-toggle{display:none}
+@media(max-width:768px){
+  .navbar{position:relative}
+  .menu-toggle{display:block;position:absolute;right:18px;top:22px;z-index:100001;background:none;border:0;font-size:25px;color:#444;cursor:pointer}
+  .nav-links{display:none;flex-direction:column;align-items:stretch;gap:0;width:100%;position:absolute;top:100%;left:0;background:#fff;border:1px solid var(--line);box-shadow:0 10px 25px rgba(0,0,0,.15);overflow:visible}
+  .nav-links.active{display:flex}
+  .nav-links>li{width:100%;padding:0}
+  .nav-links>li>a{display:block;padding:14px 18px}
+  .dropdown-content{position:static;display:none;width:100%;min-width:0;border:0;box-shadow:none;background:#faf9f7}
+  .dropdown-content.show{display:block}
+  .nested-dropdown-content{position:static;display:none;width:100%;min-width:0;margin-left:12px;border:0;box-shadow:none;background:#f3efe9}
+  .nested-dropdown-content.show{display:block}
+}
+
+/* Subtle reveal and hover motion, using the site's gold and cream palette. */
+.hero-text{animation:hero-arrive .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-text h1::after{content:"";display:block;width:56px;height:2px;margin-top:14px;background:var(--gold);transform-origin:left;animation:gold-line .7s .35s ease both}
+.nav-links>li>a{position:relative}
+.nav-links>li>a::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:1px;background:var(--gold);transition:right .25s ease}
+.nav-links>li>a:hover::after,.nav-links>li>a:focus-visible::after{right:0}
+.card{opacity:1;transform:translateY(0);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
+.card.is-visible{opacity:1;transform:translateY(0)}
+.card:hover{transform:translateY(-6px)}
+.card img{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+.card:hover img{transform:scale(1.035)}
+.gallery h2,.gallery-subtitle,.about h2,.about p,.contact h2,.contact>p,.social{opacity:1;transform:translateY(0);transition:opacity .6s ease,transform .6s ease}
+.gallery h2.is-visible,.gallery-subtitle.is-visible,.about h2.is-visible,.about p.is-visible,.contact h2.is-visible,.contact>p.is-visible,.social.is-visible{opacity:1;transform:translateY(0)}
+#productPopup .popup-content{animation:popup-arrive .3s ease both}
+@keyframes hero-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gold-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes popup-arrive{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes wind-drift{from{background-position:0 0;transform:translateX(-2%)}to{background-position:150px 45px;transform:translateX(2%)}}
+
+/* Extend the hero's moving wind lines across every collection page. */
+.gallery,.aqiqah-section{position:relative;isolation:isolate}
+.gallery::before,.aqiqah-section::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:repeating-linear-gradient(168deg,transparent 0 38px,rgba(184,148,102,.09) 39px 40px,transparent 41px 76px);animation:wind-drift 17s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .card,.gallery h2,.gallery-subtitle,.about h2,.about p,.contact h2,.contact>p,.social{opacity:1;transform:none}
 }
